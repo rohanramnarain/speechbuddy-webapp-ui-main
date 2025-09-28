@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SpeechBuddy Design System - Professional healthcare UI */
+
+@layer base {
+  :root {
+    /* Core Brand */
+    --primary: 333 88% 45%; /* #E30B5C - SpeechBuddy brand pink */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 333 88% 40%;
+    --primary-light: 333 88% 95%;
+    
+    /* Supporting Palette */
+    --background: 0 0% 99%;
+    --foreground: 215 25% 15%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+    
+    --secondary: 215 15% 96%;
+    --secondary-foreground: 215 25% 25%;
+    
+    --muted: 215 15% 97%;
+    --muted-foreground: 215 15% 45%;
+    
+    --accent: 333 20% 96%;
+    --accent-foreground: 333 88% 35%;
+    
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 142 76% 96%;
+    
+    --warning: 45 93% 47%;
+    --warning-foreground: 0 0% 100%;
+    --warning-light: 45 93% 96%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* UI Elements */
+    --border: 215 15% 91%;
+    --input: 215 15% 94%;
+  /* Focus Ring Color */
+  --ring: 333 88% 45%; /* #E30B5C focus ring */
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+    
+    /* Design System Tokens */
+    --radius-card: 1rem; /* rounded-2xl */
+    --shadow-card: 0 2px 8px -2px hsl(215 25% 15% / 0.08);
+    --shadow-card-hover: 0 4px 16px -4px hsl(215 25% 15% / 0.12);
+    --shadow-elevated: 0 8px 32px -8px hsl(215 25% 15% / 0.16);
+    
+    /* Status Colors */
+    --status-not-viewed: 215 15% 60%;
+    --status-opened: 45 93% 47%;
+    --status-completed: 142 76% 36%;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Update dark mode with SpeechBuddy branding */
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 333 88% 55%;
+    --primary-hover: 333 88% 50%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 333 88% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* SpeechBuddy Component Variants */
+  .card-elevated {
+    @apply bg-card border border-border rounded-2xl shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] transition-shadow duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-primary hover:bg-[hsl(var(--primary-hover))] text-primary-foreground font-medium px-6 py-3 rounded-xl transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary hover:bg-secondary/80 text-secondary-foreground font-medium px-6 py-3 rounded-xl transition-colors duration-200;
+  }
+
+  .status-chip {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-not-viewed {
+    @apply bg-[hsl(var(--status-not-viewed)/0.1)] text-[hsl(var(--status-not-viewed))] border border-[hsl(var(--status-not-viewed)/0.2)];
+  }
+
+  .status-opened {
+    @apply bg-[hsl(var(--status-opened)/0.1)] text-[hsl(var(--status-opened))] border border-[hsl(var(--status-opened)/0.2)];
+  }
+
+  .status-completed {
+    @apply bg-[hsl(var(--status-completed)/0.1)] text-[hsl(var(--status-completed))] border border-[hsl(var(--status-completed)/0.2)];
+  }
+}

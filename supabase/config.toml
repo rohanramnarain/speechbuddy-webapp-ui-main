@@ -1,0 +1,10 @@
+project_id = "ysqoatnnjsbsimjknmen"
+
+[functions.generate_questions]
+verify_jwt = true
+
+[functions.generate_notes_draft]
+verify_jwt = true
+
+[functions.generate_insights]
+verify_jwt = true
